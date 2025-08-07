@@ -1,0 +1,155 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 800px;
+                 background-color: #ffffff;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"color": "#10B981", "id": "{\u0027Guide_Summary\u0027: \u0027Moonroof Capacity\u0027, \u0027PPR1_Guide_Limit\u0027: 3910, \u0027Demand_Gap\u0027: 1651, \u0027GH_ID\u0027: \u0027d_0324_5.1\u0027, \u0027Guide_Type\u0027: \u0027FUNCTIONAL\u0027, \u0027Guide_limit_type\u0027: \u0027MAX\u0027, \u0027Guide_Status\u0027: \u0027Within Limit\u0027, \u0027Guide_Description\u0027: \u0027Moonroof Cap\u0027}", "label": "Node", "shape": "dot", "title": "Node\nID: {\u0027Guide_Summary\u0027: \u0027Moonroof Capacity\u0027, \u0027PPR1_Guide_Limit\u0027: 3910, \u0027Demand_Gap\u0027: 1651, \u0027GH_ID\u0027: \u0027d_0324_5.1\u0027, \u0027Guide_Type\u0027: \u0027FUNCTIONAL\u0027, \u0027Guide_limit_type\u0027: \u0027MAX\u0027, \u0027Guide_Status\u0027: \u0027Within Limit\u0027, \u0027Guide_Description\u0027: \u0027Moonroof Cap\u0027}\nGuide_Summary: Moonroof Capacity\nPPR1_Guide_Limit: 3910\nDemand_Gap: 1651\nGH_ID: d_0324_5.1\nGuide_Type: FUNCTIONAL\nGuide_limit_type: MAX\nGuide_Status: Within Limit\nGuide_Description: Moonroof Cap"}, {"color": "#6366F1", "id": "{\u0027Plantline_Code\u0027: \u002752 (APOLLO)\u0027}", "label": "Node", "shape": "dot", "title": "Node\nID: {\u0027Plantline_Code\u0027: \u002752 (APOLLO)\u0027}\nPlantline_Code: 52 (APOLLO)"}, {"color": "#10B981", "id": "{\u0027Guide_Summary\u0027: \u0027Power Backdoor Capacity\u0027, \u0027PPR1_Guide_Limit\u0027: 3218, \u0027Demand_Gap\u0027: 1858, \u0027GH_ID\u0027: \u0027d_0324_6.1\u0027, \u0027Guide_Type\u0027: \u0027FUNCTIONAL\u0027, \u0027Guide_limit_type\u0027: \u0027MAX\u0027, \u0027Guide_Status\u0027: \u0027Within Limit\u0027, \u0027Guide_Description\u0027: \u0027Power BD Cap\u0027}", "label": "Node", "shape": "dot", "title": "Node\nID: {\u0027Guide_Summary\u0027: \u0027Power Backdoor Capacity\u0027, \u0027PPR1_Guide_Limit\u0027: 3218, \u0027Demand_Gap\u0027: 1858, \u0027GH_ID\u0027: \u0027d_0324_6.1\u0027, \u0027Guide_Type\u0027: \u0027FUNCTIONAL\u0027, \u0027Guide_limit_type\u0027: \u0027MAX\u0027, \u0027Guide_Status\u0027: \u0027Within Limit\u0027, \u0027Guide_Description\u0027: \u0027Power BD Cap\u0027}\nGuide_Summary: Power Backdoor Capacity\nPPR1_Guide_Limit: 3218\nDemand_Gap: 1858\nGH_ID: d_0324_6.1\nGuide_Type: FUNCTIONAL\nGuide_limit_type: MAX\nGuide_Status: Within Limit\nGuide_Description: Power BD Cap"}, {"color": "#F43F5E", "id": "{\u0027Guide_Summary\u0027: \u0027Moonroof restriction - 33% daily orders\u0027, \u0027PPR1_Guide_Limit\u0027: 3192, \u0027Demand_Gap\u0027: -1692, \u0027GH_ID\u0027: \u0027Q_0324_5.1\u0027, \u0027Guide_Type\u0027: \u0027FUNCTIONAL\u0027, \u0027Guide_limit_type\u0027: \u0027MAX\u0027, \u0027Guide_Status\u0027: \u0027Over Limit\u0027, \u0027Guide_Description\u0027: \u0027 SUN ROOF AND\u0027}", "label": "Node", "shape": "dot", "title": "Node\nID: {\u0027Guide_Summary\u0027: \u0027Moonroof restriction - 33% daily orders\u0027, \u0027PPR1_Guide_Limit\u0027: 3192, \u0027Demand_Gap\u0027: -1692, \u0027GH_ID\u0027: \u0027Q_0324_5.1\u0027, \u0027Guide_Type\u0027: \u0027FUNCTIONAL\u0027, \u0027Guide_limit_type\u0027: \u0027MAX\u0027, \u0027Guide_Status\u0027: \u0027Over Limit\u0027, \u0027Guide_Description\u0027: \u0027 SUN ROOF AND\u0027}\nGuide_Summary: Moonroof restriction - 33% daily orders\nPPR1_Guide_Limit: 3192\nDemand_Gap: -1692\nGH_ID: Q_0324_5.1\nGuide_Type: FUNCTIONAL\nGuide_limit_type: MAX\nGuide_Status: Over Limit\nGuide_Description:  SUN ROOF AND"}, {"color": "#6366F1", "id": "{\u0027Plantline_Code\u0027: \u002760 (LINE 60)\u0027}", "label": "Node", "shape": "dot", "title": "Node\nID: {\u0027Plantline_Code\u0027: \u002760 (LINE 60)\u0027}\nPlantline_Code: 60 (LINE 60)"}, {"color": "#10B981", "id": "{\u0027PPR1_Guide_Limit\u0027: 2798, \u0027Demand_Gap\u0027: 2743, \u0027GH_ID\u0027: \u0027SG_0524_2.2\u0027, \u0027Guide_Type\u0027: \u0027WHEEL/TIRE\u0027, \u0027Guide_limit_type\u0027: \u0027MAX\u0027, \u0027Guide_Status\u0027: \u0027Within Limit\u0027, \u0027Guide_Description\u0027: \u0027ORP Tire (K/Q)\u0027}", "label": "Node", "shape": "dot", "title": "Node\nID: {\u0027PPR1_Guide_Limit\u0027: 2798, \u0027Demand_Gap\u0027: 2743, \u0027GH_ID\u0027: \u0027SG_0524_2.2\u0027, \u0027Guide_Type\u0027: \u0027WHEEL/TIRE\u0027, \u0027Guide_limit_type\u0027: \u0027MAX\u0027, \u0027Guide_Status\u0027: \u0027Within Limit\u0027, \u0027Guide_Description\u0027: \u0027ORP Tire (K/Q)\u0027}\nPPR1_Guide_Limit: 2798\nDemand_Gap: 2743\nGH_ID: SG_0524_2.2\nGuide_Type: WHEEL/TIRE\nGuide_limit_type: MAX\nGuide_Status: Within Limit\nGuide_Description: ORP Tire (K/Q)"}, {"color": "#F43F5E", "id": "{\u0027Guide_Summary\u0027: \u0027Bilstein ORP Frontshocks\u0027, \u0027PPR1_Guide_Limit\u0027: 3375, \u0027Demand_Gap\u0027: -1273, \u0027GH_ID\u0027: \u0027SG_0524_4.1\u0027, \u0027Guide_Type\u0027: \u0027PURCHASING\u0027, \u0027Guide_limit_type\u0027: \u0027MAX\u0027, \u0027Guide_Status\u0027: \u0027Over Limit\u0027, \u0027Guide_Description\u0027: \u0027ORP\u0027}", "label": "Node", "shape": "dot", "title": "Node\nID: {\u0027Guide_Summary\u0027: \u0027Bilstein ORP Frontshocks\u0027, \u0027PPR1_Guide_Limit\u0027: 3375, \u0027Demand_Gap\u0027: -1273, \u0027GH_ID\u0027: \u0027SG_0524_4.1\u0027, \u0027Guide_Type\u0027: \u0027PURCHASING\u0027, \u0027Guide_limit_type\u0027: \u0027MAX\u0027, \u0027Guide_Status\u0027: \u0027Over Limit\u0027, \u0027Guide_Description\u0027: \u0027ORP\u0027}\nGuide_Summary: Bilstein ORP Frontshocks\nPPR1_Guide_Limit: 3375\nDemand_Gap: -1273\nGH_ID: SG_0524_4.1\nGuide_Type: PURCHASING\nGuide_limit_type: MAX\nGuide_Status: Over Limit\nGuide_Description: ORP"}, {"color": "#F43F5E", "id": "{\u0027Guide_Summary\u0027: \u0027SDM 084R JSP Spec\u0027, \u0027PPR1_Guide_Limit\u0027: 874, \u0027Demand_Gap\u0027: -25, \u0027GH_ID\u0027: \u0027SG_0524_5.1\u0027, \u0027Guide_Type\u0027: \u0027PURCHASING\u0027, \u0027Guide_limit_type\u0027: \u0027MAX\u0027, \u0027Guide_Status\u0027: \u0027Over Limit\u0027, \u0027Guide_Description\u0027: \u0027ON-OFF STAB\u0027}", "label": "Node", "shape": "dot", "title": "Node\nID: {\u0027Guide_Summary\u0027: \u0027SDM 084R JSP Spec\u0027, \u0027PPR1_Guide_Limit\u0027: 874, \u0027Demand_Gap\u0027: -25, \u0027GH_ID\u0027: \u0027SG_0524_5.1\u0027, \u0027Guide_Type\u0027: \u0027PURCHASING\u0027, \u0027Guide_limit_type\u0027: \u0027MAX\u0027, \u0027Guide_Status\u0027: \u0027Over Limit\u0027, \u0027Guide_Description\u0027: \u0027ON-OFF STAB\u0027}\nGuide_Summary: SDM 084R JSP Spec\nPPR1_Guide_Limit: 874\nDemand_Gap: -25\nGH_ID: SG_0524_5.1\nGuide_Type: PURCHASING\nGuide_limit_type: MAX\nGuide_Status: Over Limit\nGuide_Description: ON-OFF STAB"}, {"color": "#F43F5E", "id": "{\u0027Guide_Summary\u0027: \u0027JBL Flex Spkr\u0027, \u0027PPR1_Guide_Limit\u0027: 6822, \u0027Demand_Gap\u0027: -129, \u0027GH_ID\u0027: \u0027SG_0524_6.1\u0027, \u0027Guide_Type\u0027: \u0027PURCHASING\u0027, \u0027Guide_limit_type\u0027: \u0027MAX\u0027, \u0027Guide_Status\u0027: \u0027Over Limit\u0027, \u0027Guide_Description\u0027: \u0027JBL FL SPEAKER\u0027}", "label": "Node", "shape": "dot", "title": "Node\nID: {\u0027Guide_Summary\u0027: \u0027JBL Flex Spkr\u0027, \u0027PPR1_Guide_Limit\u0027: 6822, \u0027Demand_Gap\u0027: -129, \u0027GH_ID\u0027: \u0027SG_0524_6.1\u0027, \u0027Guide_Type\u0027: \u0027PURCHASING\u0027, \u0027Guide_limit_type\u0027: \u0027MAX\u0027, \u0027Guide_Status\u0027: \u0027Over Limit\u0027, \u0027Guide_Description\u0027: \u0027JBL FL SPEAKER\u0027}\nGuide_Summary: JBL Flex Spkr\nPPR1_Guide_Limit: 6822\nDemand_Gap: -129\nGH_ID: SG_0524_6.1\nGuide_Type: PURCHASING\nGuide_limit_type: MAX\nGuide_Status: Over Limit\nGuide_Description: JBL FL SPEAKER"}, {"color": "#10B981", "id": "{\u0027Guide_Summary\u0027: \u002712V Deck Panel\u0027, \u0027PPR1_Guide_Limit\u0027: 7000, \u0027Demand_Gap\u0027: 427, \u0027GH_ID\u0027: \u0027SG_0524_7.1.1\u0027, \u0027Guide_Type\u0027: \u0027FUNCTIONAL\u0027, \u0027Guide_limit_type\u0027: \u0027MAX\u0027, \u0027Guide_Status\u0027: \u0027Within Limit\u0027, \u0027Guide_Description\u0027: \u0027 AC INVERTER O\u0027}", "label": "Node", "shape": "dot", "title": "Node\nID: {\u0027Guide_Summary\u0027: \u002712V Deck Panel\u0027, \u0027PPR1_Guide_Limit\u0027: 7000, \u0027Demand_Gap\u0027: 427, \u0027GH_ID\u0027: \u0027SG_0524_7.1.1\u0027, \u0027Guide_Type\u0027: \u0027FUNCTIONAL\u0027, \u0027Guide_limit_type\u0027: \u0027MAX\u0027, \u0027Guide_Status\u0027: \u0027Within Limit\u0027, \u0027Guide_Description\u0027: \u0027 AC INVERTER O\u0027}\nGuide_Summary: 12V Deck Panel\nPPR1_Guide_Limit: 7000\nDemand_Gap: 427\nGH_ID: SG_0524_7.1.1\nGuide_Type: FUNCTIONAL\nGuide_limit_type: MAX\nGuide_Status: Within Limit\nGuide_Description:  AC INVERTER O"}, {"color": "#F43F5E", "id": "{\u0027Guide_Summary\u0027: \u002717\" 010B/N Tires\u0027, \u0027PPR1_Guide_Limit\u0027: 2357, \u0027Demand_Gap\u0027: -2273, \u0027GH_ID\u0027: \u0027SG_0524_8.2\u0027, \u0027Guide_Type\u0027: \u0027WHEEL/TIRE\u0027, \u0027Guide_limit_type\u0027: \u0027MAX\u0027, \u0027Guide_Status\u0027: \u0027Over Limit\u0027, \u0027Guide_Description\u0027: \u002717IN 010B/N Ti\u0027}", "label": "Node", "shape": "dot", "title": "Node\nID: {\u0027Guide_Summary\u0027: \u002717\" 010B/N Tires\u0027, \u0027PPR1_Guide_Limit\u0027: 2357, \u0027Demand_Gap\u0027: -2273, \u0027GH_ID\u0027: \u0027SG_0524_8.2\u0027, \u0027Guide_Type\u0027: \u0027WHEEL/TIRE\u0027, \u0027Guide_limit_type\u0027: \u0027MAX\u0027, \u0027Guide_Status\u0027: \u0027Over Limit\u0027, \u0027Guide_Description\u0027: \u002717IN 010B/N Ti\u0027}\nGuide_Summary: 17\" 010B/N Tires\nPPR1_Guide_Limit: 2357\nDemand_Gap: -2273\nGH_ID: SG_0524_8.2\nGuide_Type: WHEEL/TIRE\nGuide_limit_type: MAX\nGuide_Status: Over Limit\nGuide_Description: 17IN 010B/N Ti"}, {"color": "#F43F5E", "id": "{\u0027Guide_Summary\u0027: \u002718\" 010J/L/V Tires\u0027, \u0027PPR1_Guide_Limit\u0027: 4075, \u0027Demand_Gap\u0027: -701, \u0027GH_ID\u0027: \u0027SG_0524_9.1\u0027, \u0027Guide_Type\u0027: \u0027WHEEL/TIRE\u0027, \u0027Guide_limit_type\u0027: \u0027MAX\u0027, \u0027Guide_Status\u0027: \u0027Over Limit\u0027, \u0027Guide_Description\u0027: \u002718IN 010J/L/V\u0027}", "label": "Node", "shape": "dot", "title": "Node\nID: {\u0027Guide_Summary\u0027: \u002718\" 010J/L/V Tires\u0027, \u0027PPR1_Guide_Limit\u0027: 4075, \u0027Demand_Gap\u0027: -701, \u0027GH_ID\u0027: \u0027SG_0524_9.1\u0027, \u0027Guide_Type\u0027: \u0027WHEEL/TIRE\u0027, \u0027Guide_limit_type\u0027: \u0027MAX\u0027, \u0027Guide_Status\u0027: \u0027Over Limit\u0027, \u0027Guide_Description\u0027: \u002718IN 010J/L/V\u0027}\nGuide_Summary: 18\" 010J/L/V Tires\nPPR1_Guide_Limit: 4075\nDemand_Gap: -701\nGH_ID: SG_0524_9.1\nGuide_Type: WHEEL/TIRE\nGuide_limit_type: MAX\nGuide_Status: Over Limit\nGuide_Description: 18IN 010J/L/V"}, {"color": "#6366F1", "id": "{\u0027NAMC\u0027: \u0027MTMUS\u0027}", "label": "Node", "shape": "dot", "title": "Node\nID: {\u0027NAMC\u0027: \u0027MTMUS\u0027}\nNAMC: MTMUS"}, {"color": "#6366F1", "id": "{\u0027NAMC\u0027: \u0027TMMBC\u0027}", "label": "Node", "shape": "dot", "title": "Node\nID: {\u0027NAMC\u0027: \u0027TMMBC\u0027}\nNAMC: TMMBC"}, {"color": "#6366F1", "id": "{\u0027UUU_Code\u0027: \u0027UUU08\u0027, \u0027Spec\u0027: \u0027067B\u0027}", "label": "Node", "shape": "dot", "title": "Node\nID: {\u0027UUU_Code\u0027: \u0027UUU08\u0027, \u0027Spec\u0027: \u0027067B\u0027}\nUUU_Code: UUU08\nSpec: 067B"}, {"color": "#6366F1", "id": "{\u0027UUU_Code\u0027: \u0027UUU03\u0027, \u0027Spec\u0027: \u0027024C\u0027}", "label": "Node", "shape": "dot", "title": "Node\nID: {\u0027UUU_Code\u0027: \u0027UUU03\u0027, \u0027Spec\u0027: \u0027024C\u0027}\nUUU_Code: UUU03\nSpec: 024C"}, {"color": "#6366F1", "id": "{\u0027UUU_Code\u0027: \u0027UUU04\u0027, \u0027Spec\u0027: \u0027010Q\u0027}", "label": "Node", "shape": "dot", "title": "Node\nID: {\u0027UUU_Code\u0027: \u0027UUU04\u0027, \u0027Spec\u0027: \u0027010Q\u0027}\nUUU_Code: UUU04\nSpec: 010Q"}, {"color": "#6366F1", "id": "{\u0027UUU_Code\u0027: \u0027UUU06\u0027, \u0027Spec\u0027: \u0027071B\u0027}", "label": "Node", "shape": "dot", "title": "Node\nID: {\u0027UUU_Code\u0027: \u0027UUU06\u0027, \u0027Spec\u0027: \u0027071B\u0027}\nUUU_Code: UUU06\nSpec: 071B"}]);
+                  edges = new vis.DataSet([{"arrows": "to", "color": "#6366F1", "from": "{\u0027Guide_Summary\u0027: \u0027Moonroof Capacity\u0027, \u0027PPR1_Guide_Limit\u0027: 3910, \u0027Demand_Gap\u0027: 1651, \u0027GH_ID\u0027: \u0027d_0324_5.1\u0027, \u0027Guide_Type\u0027: \u0027FUNCTIONAL\u0027, \u0027Guide_limit_type\u0027: \u0027MAX\u0027, \u0027Guide_Status\u0027: \u0027Within Limit\u0027, \u0027Guide_Description\u0027: \u0027Moonroof Cap\u0027}", "label": "", "to": "{\u0027Plantline_Code\u0027: \u002752 (APOLLO)\u0027}"}, {"arrows": "to", "color": "#6366F1", "from": "{\u0027Guide_Summary\u0027: \u0027Power Backdoor Capacity\u0027, \u0027PPR1_Guide_Limit\u0027: 3218, \u0027Demand_Gap\u0027: 1858, \u0027GH_ID\u0027: \u0027d_0324_6.1\u0027, \u0027Guide_Type\u0027: \u0027FUNCTIONAL\u0027, \u0027Guide_limit_type\u0027: \u0027MAX\u0027, \u0027Guide_Status\u0027: \u0027Within Limit\u0027, \u0027Guide_Description\u0027: \u0027Power BD Cap\u0027}", "label": "", "to": "{\u0027Plantline_Code\u0027: \u002752 (APOLLO)\u0027}"}, {"arrows": "to", "color": "#6366F1", "from": "{\u0027Guide_Summary\u0027: \u0027Moonroof restriction - 33% daily orders\u0027, \u0027PPR1_Guide_Limit\u0027: 3192, \u0027Demand_Gap\u0027: -1692, \u0027GH_ID\u0027: \u0027Q_0324_5.1\u0027, \u0027Guide_Type\u0027: \u0027FUNCTIONAL\u0027, \u0027Guide_limit_type\u0027: \u0027MAX\u0027, \u0027Guide_Status\u0027: \u0027Over Limit\u0027, \u0027Guide_Description\u0027: \u0027 SUN ROOF AND\u0027}", "label": "", "to": "{\u0027Plantline_Code\u0027: \u002760 (LINE 60)\u0027}"}, {"arrows": "to", "color": "#6366F1", "from": "{\u0027PPR1_Guide_Limit\u0027: 2798, \u0027Demand_Gap\u0027: 2743, \u0027GH_ID\u0027: \u0027SG_0524_2.2\u0027, \u0027Guide_Type\u0027: \u0027WHEEL/TIRE\u0027, \u0027Guide_limit_type\u0027: \u0027MAX\u0027, \u0027Guide_Status\u0027: \u0027Within Limit\u0027, \u0027Guide_Description\u0027: \u0027ORP Tire (K/Q)\u0027}", "label": "", "to": "{\u0027Plantline_Code\u0027: \u002760 (LINE 60)\u0027}"}, {"arrows": "to", "color": "#6366F1", "from": "{\u0027Guide_Summary\u0027: \u0027Bilstein ORP Frontshocks\u0027, \u0027PPR1_Guide_Limit\u0027: 3375, \u0027Demand_Gap\u0027: -1273, \u0027GH_ID\u0027: \u0027SG_0524_4.1\u0027, \u0027Guide_Type\u0027: \u0027PURCHASING\u0027, \u0027Guide_limit_type\u0027: \u0027MAX\u0027, \u0027Guide_Status\u0027: \u0027Over Limit\u0027, \u0027Guide_Description\u0027: \u0027ORP\u0027}", "label": "", "to": "{\u0027Plantline_Code\u0027: \u002760 (LINE 60)\u0027}"}, {"arrows": "to", "color": "#6366F1", "from": "{\u0027Guide_Summary\u0027: \u0027SDM 084R JSP Spec\u0027, \u0027PPR1_Guide_Limit\u0027: 874, \u0027Demand_Gap\u0027: -25, \u0027GH_ID\u0027: \u0027SG_0524_5.1\u0027, \u0027Guide_Type\u0027: \u0027PURCHASING\u0027, \u0027Guide_limit_type\u0027: \u0027MAX\u0027, \u0027Guide_Status\u0027: \u0027Over Limit\u0027, \u0027Guide_Description\u0027: \u0027ON-OFF STAB\u0027}", "label": "", "to": "{\u0027Plantline_Code\u0027: \u002760 (LINE 60)\u0027}"}, {"arrows": "to", "color": "#6366F1", "from": "{\u0027Guide_Summary\u0027: \u0027JBL Flex Spkr\u0027, \u0027PPR1_Guide_Limit\u0027: 6822, \u0027Demand_Gap\u0027: -129, \u0027GH_ID\u0027: \u0027SG_0524_6.1\u0027, \u0027Guide_Type\u0027: \u0027PURCHASING\u0027, \u0027Guide_limit_type\u0027: \u0027MAX\u0027, \u0027Guide_Status\u0027: \u0027Over Limit\u0027, \u0027Guide_Description\u0027: \u0027JBL FL SPEAKER\u0027}", "label": "", "to": "{\u0027Plantline_Code\u0027: \u002760 (LINE 60)\u0027}"}, {"arrows": "to", "color": "#6366F1", "from": "{\u0027Guide_Summary\u0027: \u002712V Deck Panel\u0027, \u0027PPR1_Guide_Limit\u0027: 7000, \u0027Demand_Gap\u0027: 427, \u0027GH_ID\u0027: \u0027SG_0524_7.1.1\u0027, \u0027Guide_Type\u0027: \u0027FUNCTIONAL\u0027, \u0027Guide_limit_type\u0027: \u0027MAX\u0027, \u0027Guide_Status\u0027: \u0027Within Limit\u0027, \u0027Guide_Description\u0027: \u0027 AC INVERTER O\u0027}", "label": "", "to": "{\u0027Plantline_Code\u0027: \u002760 (LINE 60)\u0027}"}, {"arrows": "to", "color": "#6366F1", "from": "{\u0027Guide_Summary\u0027: \u002717\" 010B/N Tires\u0027, \u0027PPR1_Guide_Limit\u0027: 2357, \u0027Demand_Gap\u0027: -2273, \u0027GH_ID\u0027: \u0027SG_0524_8.2\u0027, \u0027Guide_Type\u0027: \u0027WHEEL/TIRE\u0027, \u0027Guide_limit_type\u0027: \u0027MAX\u0027, \u0027Guide_Status\u0027: \u0027Over Limit\u0027, \u0027Guide_Description\u0027: \u002717IN 010B/N Ti\u0027}", "label": "", "to": "{\u0027Plantline_Code\u0027: \u002760 (LINE 60)\u0027}"}, {"arrows": "to", "color": "#6366F1", "from": "{\u0027Guide_Summary\u0027: \u002718\" 010J/L/V Tires\u0027, \u0027PPR1_Guide_Limit\u0027: 4075, \u0027Demand_Gap\u0027: -701, \u0027GH_ID\u0027: \u0027SG_0524_9.1\u0027, \u0027Guide_Type\u0027: \u0027WHEEL/TIRE\u0027, \u0027Guide_limit_type\u0027: \u0027MAX\u0027, \u0027Guide_Status\u0027: \u0027Over Limit\u0027, \u0027Guide_Description\u0027: \u002718IN 010J/L/V\u0027}", "label": "", "to": "{\u0027Plantline_Code\u0027: \u002760 (LINE 60)\u0027}"}, {"arrows": "to", "color": "#6366F1", "from": "{\u0027Guide_Summary\u0027: \u0027Moonroof Capacity\u0027, \u0027PPR1_Guide_Limit\u0027: 3910, \u0027Demand_Gap\u0027: 1651, \u0027GH_ID\u0027: \u0027d_0324_5.1\u0027, \u0027Guide_Type\u0027: \u0027FUNCTIONAL\u0027, \u0027Guide_limit_type\u0027: \u0027MAX\u0027, \u0027Guide_Status\u0027: \u0027Within Limit\u0027, \u0027Guide_Description\u0027: \u0027Moonroof Cap\u0027}", "label": "", "to": "{\u0027NAMC\u0027: \u0027MTMUS\u0027}"}, {"arrows": "to", "color": "#6366F1", "from": "{\u0027Guide_Summary\u0027: \u0027Power Backdoor Capacity\u0027, \u0027PPR1_Guide_Limit\u0027: 3218, \u0027Demand_Gap\u0027: 1858, \u0027GH_ID\u0027: \u0027d_0324_6.1\u0027, \u0027Guide_Type\u0027: \u0027FUNCTIONAL\u0027, \u0027Guide_limit_type\u0027: \u0027MAX\u0027, \u0027Guide_Status\u0027: \u0027Within Limit\u0027, \u0027Guide_Description\u0027: \u0027Power BD Cap\u0027}", "label": "", "to": "{\u0027NAMC\u0027: \u0027MTMUS\u0027}"}, {"arrows": "to", "color": "#6366F1", "from": "{\u0027Guide_Summary\u0027: \u0027Moonroof restriction - 33% daily orders\u0027, \u0027PPR1_Guide_Limit\u0027: 3192, \u0027Demand_Gap\u0027: -1692, \u0027GH_ID\u0027: \u0027Q_0324_5.1\u0027, \u0027Guide_Type\u0027: \u0027FUNCTIONAL\u0027, \u0027Guide_limit_type\u0027: \u0027MAX\u0027, \u0027Guide_Status\u0027: \u0027Over Limit\u0027, \u0027Guide_Description\u0027: \u0027 SUN ROOF AND\u0027}", "label": "", "to": "{\u0027NAMC\u0027: \u0027TMMBC\u0027}"}, {"arrows": "to", "color": "#6366F1", "from": "{\u0027PPR1_Guide_Limit\u0027: 2798, \u0027Demand_Gap\u0027: 2743, \u0027GH_ID\u0027: \u0027SG_0524_2.2\u0027, \u0027Guide_Type\u0027: \u0027WHEEL/TIRE\u0027, \u0027Guide_limit_type\u0027: \u0027MAX\u0027, \u0027Guide_Status\u0027: \u0027Within Limit\u0027, \u0027Guide_Description\u0027: \u0027ORP Tire (K/Q)\u0027}", "label": "", "to": "{\u0027NAMC\u0027: \u0027TMMBC\u0027}"}, {"arrows": "to", "color": "#6366F1", "from": "{\u0027Guide_Summary\u0027: \u0027Bilstein ORP Frontshocks\u0027, \u0027PPR1_Guide_Limit\u0027: 3375, \u0027Demand_Gap\u0027: -1273, \u0027GH_ID\u0027: \u0027SG_0524_4.1\u0027, \u0027Guide_Type\u0027: \u0027PURCHASING\u0027, \u0027Guide_limit_type\u0027: \u0027MAX\u0027, \u0027Guide_Status\u0027: \u0027Over Limit\u0027, \u0027Guide_Description\u0027: \u0027ORP\u0027}", "label": "", "to": "{\u0027NAMC\u0027: \u0027TMMBC\u0027}"}, {"arrows": "to", "color": "#6366F1", "from": "{\u0027Guide_Summary\u0027: \u0027SDM 084R JSP Spec\u0027, \u0027PPR1_Guide_Limit\u0027: 874, \u0027Demand_Gap\u0027: -25, \u0027GH_ID\u0027: \u0027SG_0524_5.1\u0027, \u0027Guide_Type\u0027: \u0027PURCHASING\u0027, \u0027Guide_limit_type\u0027: \u0027MAX\u0027, \u0027Guide_Status\u0027: \u0027Over Limit\u0027, \u0027Guide_Description\u0027: \u0027ON-OFF STAB\u0027}", "label": "", "to": "{\u0027NAMC\u0027: \u0027TMMBC\u0027}"}, {"arrows": "to", "color": "#6366F1", "from": "{\u0027Guide_Summary\u0027: \u0027JBL Flex Spkr\u0027, \u0027PPR1_Guide_Limit\u0027: 6822, \u0027Demand_Gap\u0027: -129, \u0027GH_ID\u0027: \u0027SG_0524_6.1\u0027, \u0027Guide_Type\u0027: \u0027PURCHASING\u0027, \u0027Guide_limit_type\u0027: \u0027MAX\u0027, \u0027Guide_Status\u0027: \u0027Over Limit\u0027, \u0027Guide_Description\u0027: \u0027JBL FL SPEAKER\u0027}", "label": "", "to": "{\u0027NAMC\u0027: \u0027TMMBC\u0027}"}, {"arrows": "to", "color": "#6366F1", "from": "{\u0027Guide_Summary\u0027: \u002712V Deck Panel\u0027, \u0027PPR1_Guide_Limit\u0027: 7000, \u0027Demand_Gap\u0027: 427, \u0027GH_ID\u0027: \u0027SG_0524_7.1.1\u0027, \u0027Guide_Type\u0027: \u0027FUNCTIONAL\u0027, \u0027Guide_limit_type\u0027: \u0027MAX\u0027, \u0027Guide_Status\u0027: \u0027Within Limit\u0027, \u0027Guide_Description\u0027: \u0027 AC INVERTER O\u0027}", "label": "", "to": "{\u0027NAMC\u0027: \u0027TMMBC\u0027}"}, {"arrows": "to", "color": "#6366F1", "from": "{\u0027Guide_Summary\u0027: \u002717\" 010B/N Tires\u0027, \u0027PPR1_Guide_Limit\u0027: 2357, \u0027Demand_Gap\u0027: -2273, \u0027GH_ID\u0027: \u0027SG_0524_8.2\u0027, \u0027Guide_Type\u0027: \u0027WHEEL/TIRE\u0027, \u0027Guide_limit_type\u0027: \u0027MAX\u0027, \u0027Guide_Status\u0027: \u0027Over Limit\u0027, \u0027Guide_Description\u0027: \u002717IN 010B/N Ti\u0027}", "label": "", "to": "{\u0027NAMC\u0027: \u0027TMMBC\u0027}"}, {"arrows": "to", "color": "#6366F1", "from": "{\u0027Guide_Summary\u0027: \u002718\" 010J/L/V Tires\u0027, \u0027PPR1_Guide_Limit\u0027: 4075, \u0027Demand_Gap\u0027: -701, \u0027GH_ID\u0027: \u0027SG_0524_9.1\u0027, \u0027Guide_Type\u0027: \u0027WHEEL/TIRE\u0027, \u0027Guide_limit_type\u0027: \u0027MAX\u0027, \u0027Guide_Status\u0027: \u0027Over Limit\u0027, \u0027Guide_Description\u0027: \u002718IN 010J/L/V\u0027}", "label": "", "to": "{\u0027NAMC\u0027: \u0027TMMBC\u0027}"}, {"arrows": "to", "color": "#6366F1", "from": "{\u0027Guide_Summary\u0027: \u0027Moonroof Capacity\u0027, \u0027PPR1_Guide_Limit\u0027: 3910, \u0027Demand_Gap\u0027: 1651, \u0027GH_ID\u0027: \u0027d_0324_5.1\u0027, \u0027Guide_Type\u0027: \u0027FUNCTIONAL\u0027, \u0027Guide_limit_type\u0027: \u0027MAX\u0027, \u0027Guide_Status\u0027: \u0027Within Limit\u0027, \u0027Guide_Description\u0027: \u0027Moonroof Cap\u0027}", "label": "", "to": "{\u0027UUU_Code\u0027: \u0027UUU08\u0027, \u0027Spec\u0027: \u0027067B\u0027}"}, {"arrows": "to", "color": "#6366F1", "from": "{\u0027Guide_Summary\u0027: \u0027Power Backdoor Capacity\u0027, \u0027PPR1_Guide_Limit\u0027: 3218, \u0027Demand_Gap\u0027: 1858, \u0027GH_ID\u0027: \u0027d_0324_6.1\u0027, \u0027Guide_Type\u0027: \u0027FUNCTIONAL\u0027, \u0027Guide_limit_type\u0027: \u0027MAX\u0027, \u0027Guide_Status\u0027: \u0027Within Limit\u0027, \u0027Guide_Description\u0027: \u0027Power BD Cap\u0027}", "label": "", "to": "{\u0027UUU_Code\u0027: \u0027UUU03\u0027, \u0027Spec\u0027: \u0027024C\u0027}"}, {"arrows": "to", "color": "#6366F1", "from": "{\u0027Guide_Summary\u0027: \u0027Moonroof restriction - 33% daily orders\u0027, \u0027PPR1_Guide_Limit\u0027: 3192, \u0027Demand_Gap\u0027: -1692, \u0027GH_ID\u0027: \u0027Q_0324_5.1\u0027, \u0027Guide_Type\u0027: \u0027FUNCTIONAL\u0027, \u0027Guide_limit_type\u0027: \u0027MAX\u0027, \u0027Guide_Status\u0027: \u0027Over Limit\u0027, \u0027Guide_Description\u0027: \u0027 SUN ROOF AND\u0027}", "label": "", "to": "{\u0027UUU_Code\u0027: \u0027UUU08\u0027, \u0027Spec\u0027: \u0027067B\u0027}"}, {"arrows": "to", "color": "#6366F1", "from": "{\u0027PPR1_Guide_Limit\u0027: 2798, \u0027Demand_Gap\u0027: 2743, \u0027GH_ID\u0027: \u0027SG_0524_2.2\u0027, \u0027Guide_Type\u0027: \u0027WHEEL/TIRE\u0027, \u0027Guide_limit_type\u0027: \u0027MAX\u0027, \u0027Guide_Status\u0027: \u0027Within Limit\u0027, \u0027Guide_Description\u0027: \u0027ORP Tire (K/Q)\u0027}", "label": "", "to": "{\u0027UUU_Code\u0027: \u0027UUU04\u0027, \u0027Spec\u0027: \u0027010Q\u0027}"}, {"arrows": "to", "color": "#6366F1", "from": "{\u0027Guide_Summary\u0027: \u0027Bilstein ORP Frontshocks\u0027, \u0027PPR1_Guide_Limit\u0027: 3375, \u0027Demand_Gap\u0027: -1273, \u0027GH_ID\u0027: \u0027SG_0524_4.1\u0027, \u0027Guide_Type\u0027: \u0027PURCHASING\u0027, \u0027Guide_limit_type\u0027: \u0027MAX\u0027, \u0027Guide_Status\u0027: \u0027Over Limit\u0027, \u0027Guide_Description\u0027: \u0027ORP\u0027}", "label": "", "to": "{\u0027UUU_Code\u0027: \u0027UUU06\u0027, \u0027Spec\u0027: \u0027071B\u0027}"}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {
+    "configure": {
+        "enabled": false
+    },
+    "edges": {
+        "color": {
+            "inherit": true
+        },
+        "smooth": {
+            "enabled": true,
+            "type": "dynamic"
+        }
+    },
+    "interaction": {
+        "dragNodes": true,
+        "hideEdgesOnDrag": false,
+        "hideNodesOnDrag": false
+    },
+    "physics": {
+        "enabled": true,
+        "stabilization": {
+            "enabled": true,
+            "fit": true,
+            "iterations": 1000,
+            "onlyDynamicEdges": false,
+            "updateInterval": 50
+        }
+    }
+};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>
